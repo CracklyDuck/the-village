@@ -8,12 +8,32 @@ set "GAME_DIR=%APPDATA%\.the-village"
 echo ===== The Village Modpack Installer =====
 echo.
 
-REM --- Check Java ---
+REM --- Check Java is present and actually runs ---
+REM Note: this Java only runs the Fabric and packwiz installers, which need
+REM Java 8+. Minecraft itself needs Java 21, but the launcher ships its own
+REM runtime, so an older system Java here is fine.
 where java >nul 2>nul
 if !errorlevel! neq 0 (
-    echo Java is not installed! Download it from https://www.java.com/en/download/
+    echo Java is not installed.
+    echo Get it from https://adoptium.net/ and then run this again.
     pause
     exit /b
+)
+call :javacheck
+if not defined JAVA_OK (
+    echo Java is installed but would not run.
+    echo Try reinstalling it from https://adoptium.net/
+    pause
+    exit /b
+)
+if defined JAVA_MAJOR (
+    if !JAVA_MAJOR! lss 8 (
+        echo Java !JAVA_MAJOR! is too old to run the installers. Java 8 or newer is needed.
+        echo Get a current version from https://adoptium.net/
+        pause
+        exit /b
+    )
+    echo Java !JAVA_MAJOR! detected.
 )
 
 REM --- Pick a pack. An argument skips the menu:  the-village.bat full ---
@@ -75,7 +95,8 @@ set "PROFILE_NAME=The Village !MC_VERSION!"
 REM --- Download Fabric installer if not present ---
 if not exist "%MC_DIR%\fabric-installer.jar" (
     echo Downloading Fabric installer...
-    powershell -NoProfile -Command "Invoke-WebRequest -Uri 'https://maven.fabricmc.net/net/fabricmc/fabric-installer/1.0.1/fabric-installer-1.0.1.jar' -OutFile '%MC_DIR%\fabric-installer.jar'"
+    call :fabricurl
+    powershell -NoProfile -Command "Invoke-WebRequest -Uri '!FABRIC_URL!' -OutFile '%MC_DIR%\fabric-installer.jar'"
 )
 
 REM --- Install/update Fabric client ---
@@ -110,6 +131,32 @@ echo Open the Minecraft launcher and pick the "!PROFILE_NAME!" profile.
 pause
 endlocal
 exit /b
+
+REM --- Confirms java runs, and sets JAVA_MAJOR when the version can be parsed ---
+:javacheck
+set "JAVA_OK="
+set "JAVA_MAJOR="
+set "JAVA_RAW="
+java -version >"%TEMP%\tv_java.txt" 2>&1
+if errorlevel 1 goto :eof
+set "JAVA_OK=1"
+for /f "tokens=3" %%v in ('findstr /i "version" "%TEMP%\tv_java.txt"') do if not defined JAVA_RAW set "JAVA_RAW=%%~v"
+if not defined JAVA_RAW goto :eof
+REM "1.8.0_402" means Java 8; "21.0.5" means Java 21.
+for /f "tokens=1,2 delims=." %%a in ("!JAVA_RAW!") do (
+    if "%%a"=="1" (set "JAVA_MAJOR=%%b") else (set "JAVA_MAJOR=%%a")
+)
+echo !JAVA_MAJOR!|findstr /r "^[0-9][0-9]*$" >nul
+if errorlevel 1 set "JAVA_MAJOR="
+goto :eof
+
+REM --- Latest stable Fabric installer, falling back to a known-good build ---
+:fabricurl
+set "FABRIC_URL="
+powershell -NoProfile -Command "try { $j = Invoke-RestMethod -Uri 'https://meta.fabricmc.net/v2/versions/installer' -TimeoutSec 15; ($j | Where-Object { $_.stable } | Select-Object -First 1).url } catch { }" > "%TEMP%\tv_fabric.txt" 2>nul
+set /p FABRIC_URL=<"%TEMP%\tv_fabric.txt"
+if not defined FABRIC_URL set "FABRIC_URL=https://maven.fabricmc.net/net/fabricmc/fabric-installer/1.1.2/fabric-installer-1.1.2.jar"
+goto :eof
 
 REM --- Reads the Minecraft version of one pack into MCV_<name>. Quiet on failure. ---
 :lookup
