@@ -1,0 +1,27 @@
+name: Verify packs
+
+# Guards against a pack being published in a broken state: a file that
+# vanished from disk, or one edited without running "packwiz refresh".
+# Either makes packwiz fail the hash check on every player's install.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'full/**'
+      - 'latest/**'
+      - '.github/scripts/verify-packs.js'
+      - '.github/workflows/verify-packs.yml'
+  pull_request:
+    paths:
+      - 'full/**'
+      - 'latest/**'
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check pack integrity
+        run: node .github/scripts/verify-packs.js
