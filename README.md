@@ -8,12 +8,12 @@ Two versions are available:
 
 | Pack | Minecraft | Mods | Notes |
 |---|---|---|---|
-| `latest` | 26.3 | 21 | The current Minecraft version. Fewer mods, because not everything has updated yet. |
-| `full` | 26.2 | 33 | One version behind, but the complete mod list including the full performance stack. |
+| `latest` | 26.3 | 29 | The current Minecraft version. A few mods are missing because they have not updated yet. |
+| `full` | 26.2 | 33 | One version behind, but the complete mod list. |
 
-If you are unsure, pick **`latest`** unless you specifically want the extra
-mods — notably Bobby, Voxy, EntityCulling and Krypton, which handle render
-distance and frame times and have no 26.3 builds yet.
+If you are unsure, pick **`latest`**. The main reason to pick `full` is Bobby
+and Voxy, which extend render distance and have no 26.3 builds yet. Better
+Mount HUD and Particle Rain are also `full`-only for now.
 
 ---
 
@@ -125,6 +125,16 @@ shaders for everyone on that pack.
 When updating `full`, either update mods individually, or decline the Sodium
 update when prompted. Re-pin by editing `full/mods/sodium.pw.toml` directly:
 version ID `2Yom1N68`.
+
+The pin also holds back **Sodium add-ons** that require a newer Sodium.
+Reese's Sodium Options 2.2.4 requires exactly Sodium 0.9.2, so `full` stays on
+Reese's 2.2.3. Updating it would stop the game launching with a dependency
+error. Before updating any Sodium add-on on `full`, check what Sodium version it
+requires.
+
+Iris declares `sodium: 0.9.x` in both 1.11.2 and 1.11.4, even though 1.11.2
+broke with 0.9.2 in practice. The metadata can't tell you whether a newer Iris
+fixed it. Only launching the game with shaders can.
 
 `latest` is a different situation: 26.3 only ever had Sodium 0.9.2, paired with
 a newer Iris that handles it. No pin there.
