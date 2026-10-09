@@ -8,12 +8,12 @@ Two versions are available:
 
 | Pack | Minecraft | Mods | Notes |
 |---|---|---|---|
-| `latest` | 26.3 | 29 | The current Minecraft version. A few mods are missing because they have not updated yet. |
+| `latest` | 26.3 | 32 | The current Minecraft version. Everything except Voxy. |
 | `full` | 26.2 | 33 | One version behind, but the complete mod list. |
 
-If you are unsure, pick **`latest`**. The main reason to pick `full` is Bobby
-and Voxy, which extend render distance and have no 26.3 builds yet. Better
-Mount HUD and Particle Rain are also `full`-only for now.
+If you are unsure, pick **`latest`**. The only mod it lacks is Voxy, which
+renders distant terrain far beyond normal render distance and has no 26.3 build
+yet. Pick `full` if you specifically want that.
 
 ---
 
