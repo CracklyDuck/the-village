@@ -1,13 +1,16 @@
-name = "The Village 26.3"
+name = "The Village 26.4.1"
 author = "CracklyDuck"
-version = "1.26.3"
+version = "1.26.4.1"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "44d5a6dee257d10b5e98122ca6be9018a69f815c98f7e239b889832f37b74290"
+hash = "9ce0304319727694cf114440761e86c04b122c8ad5238b73de02859f76e36fe8"
 
 [versions]
-fabric = "0.19.5"
-minecraft = "26.3"
+fabric = "0.20.1"
+minecraft = "26.4.1"
+
+[options]
+acceptable-game-versions = ["26.4"]
