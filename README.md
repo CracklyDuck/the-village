@@ -8,12 +8,13 @@ Two versions are available:
 
 | Pack | Minecraft | Mods | Notes |
 |---|---|---|---|
-| `latest` | 26.3 | 32 | The current Minecraft version. Everything except Voxy. |
-| `full` | 26.2 | 33 | One version behind, but the complete mod list. |
+| `latest` | 26.4.1 | 31 | The current Minecraft version. Everything except Voxy and Better Mount HUD. |
+| `full` | 26.3 | 33 | One version behind, but the complete mod list. |
 
-If you are unsure, pick **`latest`**. The only mod it lacks is Voxy, which
-renders distant terrain far beyond normal render distance and has no 26.3 build
-yet. Pick `full` if you specifically want that.
+If you are unsure, pick **`latest`**. It lacks two mods that have no 26.4 build
+yet: Voxy, which renders distant terrain far beyond normal render distance, and
+Better Mount HUD, which keeps your food and experience bars visible while
+riding. Pick `full` if you specifically want those.
 
 ---
 
@@ -40,22 +41,22 @@ Double-click the file. It asks which version you want:
 ```
 Which version of The Village do you want?
 
-   [1] latest  -  Minecraft 26.3
-   [2] full    -  Minecraft 26.2
+   [1] latest  -  Minecraft 26.4.1
+   [2] full    -  Minecraft 26.3
 ```
 
 Press Enter for `latest`, or type `2` for `full`.
 
 **3. Open the Minecraft launcher**
 
-The installer prints which profile to select, for example **The Village 26.3**.
+The installer prints which profile to select, for example **The Village 26.4.1**.
 Pick it in the launcher and play.
 
 ### Requirements
 
 - Java, any version from 8 up. The installer checks this for you.
   Get it from [Adoptium](https://adoptium.net/) if you don't have it.
-  (Minecraft itself needs Java 21, but the launcher supplies its own.)
+  (Minecraft itself needs Java 25, but the launcher supplies its own.)
 - The official Minecraft launcher, already signed in.
 
 ### Updating
@@ -70,7 +71,7 @@ switching between `latest` and `full` re-syncs the mods, which is fine and
 expected.
 
 Your **worlds** are shared too, and that is not automatically safe. A world
-created in 26.3 and then opened in 26.2 is a version downgrade; Minecraft will
+created in 26.4.1 and then opened in 26.3 is a version downgrade; Minecraft will
 warn you, and it can corrupt chunks. If you plan to play both versions, keep
 separate worlds.
 
@@ -90,8 +91,8 @@ the-village/
 ├── .github/
 │   ├── scripts/               notifier and pack verification
 │   └── workflows/
-├── full/                      26.2 pack root
-└── latest/                    26.3 pack root
+├── full/                      26.3 pack root
+└── latest/                    26.4.1 pack root
 ```
 
 Each pack folder is a complete packwiz pack: `pack.toml`, `index.toml`,
@@ -108,7 +109,7 @@ cd full                          # or: cd latest
 packwiz modrinth install <mod>   # add
 packwiz remove <mod>             # remove
 packwiz update <mod>             # update one
-packwiz update --all             # update everything - see the Sodium note
+packwiz update --all             # update everything - never on full, see below
 packwiz refresh                  # always, before committing
 ```
 
@@ -116,28 +117,43 @@ packwiz refresh                  # always, before committing
 Forgetting it publishes a pack whose hashes don't match its files, and every
 player's install fails.
 
-### Sodium is pinned on `full` — do not let it update
+### Voxy pins six mods on `full` — do not let them update
 
-`full` is held at **Sodium 0.9.1** because 0.9.2 is incompatible with the Iris
-build available for 26.2. `packwiz update --all` **will** bump it and break
-shaders for everyone on that pack.
+Voxy does not work with Iris 1.12 or newer, and Sodium 0.9.3 (release) and newer
+do not work with the Iris 1.11.x it needs. That leaves one set that fits
+together on 26.3:
 
-When updating `full`, either update mods individually, or decline the Sodium
-update when prompted. Re-pin by editing `full/mods/sodium.pw.toml` directly:
-version ID `2Yom1N68`.
+| Mod | Pinned version | Version ID |
+|---|---|---|
+| Voxy | 0.2.20-beta | `iIrM8ZKQ` |
+| Sodium | 0.9.2 | `bAZQdGpg` |
+| Iris | 1.11.7 | `vTN4NRGW` |
+| Sodium Extra | 0.9.5 | `fs5l9Q1U` |
+| Reese's Sodium Options | 2.2.5 | `EfchygKx` |
+| Better Block Entities | 1.4.0 | `FU2tstk7` |
 
-The pin also holds back **Sodium add-ons** that require a newer Sodium.
-Reese's Sodium Options 2.2.4 requires exactly Sodium 0.9.2, so `full` stays on
-Reese's 2.2.3. Updating it would stop the game launching with a dependency
-error. Before updating any Sodium add-on on `full`, check what Sodium version it
-requires.
+`packwiz update --all` **will** bump them and stop the game launching. On
+`full`, update mods individually and leave these six alone. To restore one:
 
-Iris declares `sodium: 0.9.x` in both 1.11.2 and 1.11.4, even though 1.11.2
-broke with 0.9.2 in practice. The metadata can't tell you whether a newer Iris
-fixed it. Only launching the game with shaders can.
+```powershell
+packwiz modrinth install --project-id <mod-id> --version-id <version ID>
+```
 
-`latest` is a different situation: 26.3 only ever had Sodium 0.9.2, paired with
-a newer Iris that handles it. No pin there.
+Sodium Extra and Reese's each require one exact Sodium version, so they always
+move together with Sodium. The set can be unpinned once a Voxy build for this
+Minecraft version stops declaring `breaks: iris >=1.12`.
+
+`latest` has no Voxy, so nothing is pinned there. Sodium Extra and Reese's still
+have to match its Sodium version.
+
+The Visual Vibrance shader is held back on `full` too. 0.3.5a crashes the game
+on Iris 1.11.7 a few seconds after joining a world, so `full` keeps 0.3.4a.
+
+### Minor Minecraft versions
+
+`latest/pack.toml` sets `acceptable-game-versions = ["26.4"]`. Some mods that
+work on 26.4.1 are only tagged 26.4 on Modrinth, and packwiz would not find
+their updates otherwise. Change or remove it when moving to a new version.
 
 ### Announcing updates to Discord
 
