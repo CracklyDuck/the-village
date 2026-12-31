@@ -8,13 +8,15 @@ Two versions are available:
 
 | Pack | Minecraft | Mods | Notes |
 |---|---|---|---|
-| `latest` | 26.4.1 | 31 | The current Minecraft version. Everything except Voxy and Better Mount HUD. |
+| `latest` | 26.4.1 | 32 | The current Minecraft version. Everything except Better Mount HUD. |
 | `full` | 26.3 | 33 | One version behind, but the complete mod list. |
 
-If you are unsure, pick **`latest`**. It lacks two mods that have no 26.4 build
-yet: Voxy, which renders distant terrain far beyond normal render distance, and
-Better Mount HUD, which keeps your food and experience bars visible while
-riding. Pick `full` if you specifically want those.
+If you are unsure, pick **`latest`**. The only mod it lacks is Better Mount HUD,
+which keeps your food and experience bars visible while riding and has no 26.4
+build yet.
+
+Both packs include Distant Horizons, which draws simplified terrain far beyond
+the normal render distance.
 
 ---
 
@@ -109,7 +111,7 @@ cd full                          # or: cd latest
 packwiz modrinth install <mod>   # add
 packwiz remove <mod>             # remove
 packwiz update <mod>             # update one
-packwiz update --all             # update everything - never on full, see below
+packwiz update --all             # update everything - see the Sodium note
 packwiz refresh                  # always, before committing
 ```
 
@@ -117,37 +119,15 @@ packwiz refresh                  # always, before committing
 Forgetting it publishes a pack whose hashes don't match its files, and every
 player's install fails.
 
-### Voxy pins six mods on `full` — do not let them update
+### Sodium and its add-ons move together
 
-Voxy does not work with Iris 1.12 or newer, and Sodium 0.9.3 (release) and newer
-do not work with the Iris 1.11.x it needs. That leaves one set that fits
-together on 26.3:
+Sodium Extra and Reese's Sodium Options each require one exact Sodium version.
+If an update moves Sodium but not both add-ons, or the other way round, the game
+stops launching with a dependency error. Check all three after any update.
 
-| Mod | Pinned version | Version ID |
-|---|---|---|
-| Voxy | 0.2.20-beta | `iIrM8ZKQ` |
-| Sodium | 0.9.2 | `bAZQdGpg` |
-| Iris | 1.11.7 | `vTN4NRGW` |
-| Sodium Extra | 0.9.5 | `fs5l9Q1U` |
-| Reese's Sodium Options | 2.2.5 | `EfchygKx` |
-| Better Block Entities | 1.4.0 | `FU2tstk7` |
-
-`packwiz update --all` **will** bump them and stop the game launching. On
-`full`, update mods individually and leave these six alone. To restore one:
-
-```powershell
-packwiz modrinth install --project-id <mod-id> --version-id <version ID>
-```
-
-Sodium Extra and Reese's each require one exact Sodium version, so they always
-move together with Sodium. The set can be unpinned once a Voxy build for this
-Minecraft version stops declaring `breaks: iris >=1.12`.
-
-`latest` has no Voxy, so nothing is pinned there. Sodium Extra and Reese's still
-have to match its Sodium version.
-
-The Visual Vibrance shader is held back on `full` too. 0.3.5a crashes the game
-on Iris 1.11.7 a few seconds after joining a world, so `full` keeps 0.3.4a.
+Distant Horizons needs Iris 1.12 or newer. It replaced Voxy, which refuses to
+load with Iris 1.12 and used to hold six mods on `full` at older versions.
+Nothing is pinned any more. Don't install both: they do the same job.
 
 ### Minor Minecraft versions
 
