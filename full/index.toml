@@ -7,7 +7,7 @@ metafile = true
 
 [[files]]
 file = "mods/better-block-entities.pw.toml"
-hash = "ef4828e5b33f6331ff869f2ff551e7f937e4f4ca5df0f5f8a995d8fa477a83c3"
+hash = "c90cd7c44b9e64c7524d0da807f47571dd25622442107ab3c0c2904bb911ea24"
 metafile = true
 
 [[files]]
@@ -38,6 +38,11 @@ metafile = true
 [[files]]
 file = "mods/controlify.pw.toml"
 hash = "b482c106c590e6067ac54ad7c8f5e19d83b597c8c4fab51908fed6a82b0ecfe4"
+metafile = true
+
+[[files]]
+file = "mods/distanthorizons.pw.toml"
+hash = "29d1a58a8e4b25076a68d4d0fb2da6da5222f9befb4e3801ca633c50feac6096"
 metafile = true
 
 [[files]]
@@ -77,7 +82,7 @@ metafile = true
 
 [[files]]
 file = "mods/iris.pw.toml"
-hash = "3af2426b8d83a5fcda1ff6de2035d53bcff532653c196f2ea6d7647995e45131"
+hash = "6577d3d37ef8fe58587cb9e79216e2c2b6ffb0b8d78e09ee36d1271e7c97984c"
 metafile = true
 
 [[files]]
@@ -127,7 +132,7 @@ metafile = true
 
 [[files]]
 file = "mods/reeses-sodium-options.pw.toml"
-hash = "7ddded1570a6ed9ec5b9f0fa1dbce5e29896c4f00f9fa56efe09b7716bb6bf3d"
+hash = "1c160383081575a11e08d6cfc5594ab9c73ce5616044bc9de980d6cad28184f4"
 metafile = true
 
 [[files]]
@@ -142,17 +147,12 @@ metafile = true
 
 [[files]]
 file = "mods/sodium-extra.pw.toml"
-hash = "0c4b6d09c057e17756244ecf46604684d97f5e0a2c53deb85f99d333b537a3a6"
+hash = "4236b9e5b5db8c65188317f4b0b6f8edbb379539e779a9eedf26bb21420f173f"
 metafile = true
 
 [[files]]
 file = "mods/sodium.pw.toml"
-hash = "5c3af2eff1e381ac21033db99b062f8dc74bc358089144df8653a54869eaae5d"
-metafile = true
-
-[[files]]
-file = "mods/voxy.pw.toml"
-hash = "19ae82550e2d7e5a444bb3c5c49777ecf6dfd6334e286ad499ca17235587d2ed"
+hash = "798babe286cc2c2bad29c72c5e46194d7045c723321dd61303cfec66330f7830"
 metafile = true
 
 [[files]]
@@ -186,5 +186,5 @@ file = "shaderpacks/ComplementaryReimagined_r5.10.1.zip"
 hash = "f40440916515ce17ce51f86a974b3fcbf40b29a776138ab2d31d3a2a6cc5a928"
 
 [[files]]
-file = "shaderpacks/Visual-Vibrance-v0.3.4a.zip"
-hash = "f13ffcbaa5b9dc5183fadf1689ff1a72035ff602ee14b0605a882f9b48d3fd0c"
+file = "shaderpacks/Visual-Vibrance-v0.3.5a.zip"
+hash = "0bf94c357b7d3a7312aa828edf892354c25273931543d0087b5577aad4fb76f0"
