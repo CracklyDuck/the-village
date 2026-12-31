@@ -8,8 +8,8 @@ Two versions are available:
 
 | Pack | Minecraft | Mods | Notes |
 |---|---|---|---|
-| `latest` | 26.4.1 | 32 | The current Minecraft version. Everything except Better Mount HUD. |
-| `full` | 26.3 | 33 | One version behind, but the complete mod list. |
+| `latest` | 26.4.1 | 33 | The current Minecraft version. Everything except Better Mount HUD. |
+| `full` | 26.3 | 34 | One version behind, but the complete mod list. |
 
 If you are unsure, pick **`latest`**. The only mod it lacks is Better Mount HUD,
 which keeps your food and experience bars visible while riding and has no 26.4
