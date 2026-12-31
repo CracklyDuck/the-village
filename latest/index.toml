@@ -36,6 +36,11 @@ hash = "5845243301c5df13ea83edc7e2cbdbd96ebaaf8ff4831252a516d537a8274458"
 metafile = true
 
 [[files]]
+file = "mods/distanthorizons.pw.toml"
+hash = "eeb2c26afcbaa315490d0532974fde6b0f33732d12d05c3d75d7e63971bc281f"
+metafile = true
+
+[[files]]
 file = "mods/entity-model-features.pw.toml"
 hash = "0321700cec783a0f62ed372e784061fd47b9238f3db64d6b07112844bec8f2f0"
 metafile = true
